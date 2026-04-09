@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EIMS Caribbean — Client Intake Form</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Arial,sans-serif;background:#f4f6f8;color:#222;min-height:100vh;padding:2rem 1rem 4rem}
+  .form-wrap{max-width:680px;margin:0 auto}
+  .form-header{background:#4A90B8;border-radius:12px 12px 0 0;padding:2rem 2rem 1.5rem;color:#fff}
+  .form-header h1{font-size:22px;font-weight:600;margin-bottom:6px}
+  .form-header p{font-size:14px;opacity:0.9;line-height:1.6}
+  .progress-bar{height:6px;background:rgba(255,255,255,0.3);border-radius:3px;margin-top:14px;overflow:hidden}
+  .progress-fill{height:100%;background:#fff;border-radius:3px;width:0%;transition:width 0.4s}
+  .section-card{background:#fff;border:1px solid #dde3ea;border-radius:12px;padding:1.5rem 2rem;margin-top:12px}
+  .section-title{font-size:16px;font-weight:600;color:#4A90B8;border-bottom:2px solid #4A90B8;padding-bottom:8px;margin-bottom:1.2rem}
+  .field{margin-bottom:1.2rem}
+  .field label{display:block;font-size:14px;color:#222;margin-bottom:6px;font-weight:600}
+  .field .hint{font-size:12px;color:#666;margin-bottom:6px;font-style:italic}
+  .field input[type=text],
+  .field input[type=email],
+  .field input[type=url],
+  .field select,
+  .field textarea{width:100%;border:1px solid #ccc;border-radius:8px;padding:8px 12px;font-size:14px;font-family:Arial,sans-serif;color:#222;background:#fff;outline:none;transition:border 0.15s}
+  .field input:focus,.field select:focus,.field textarea:focus{border:1.5px solid #4A90B8}
+  .field textarea{resize:vertical;min-height:80px}
+  .radio-group,.check-group{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .radio-group label,.check-group label{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:400;cursor:pointer;color:#222}
+  .radio-group input,.check-group input{accent-color:#4A90B8;width:16px;height:16px;cursor:pointer}
+  .upload-box{border:1.5px dashed #aab4be;border-radius:8px;padding:1.2rem;text-align:center;font-size:13px;color:#666;background:#f9fafb;cursor:pointer}
+  .upload-box span{color:#4A90B8;font-weight:600}
+  .upload-box input[type=file]{display:none}
+  .upload-label{display:block;cursor:pointer}
+  .submit-btn{background:#4A90B8;color:#fff;border:none;border-radius:8px;padding:10px 32px;font-size:15px;font-family:Arial,sans-serif;font-weight:600;cursor:pointer;margin-top:8px;transition:opacity 0.15s}
+  .submit-btn:hover{opacity:0.88}
+  .toast{display:none;background:#2e7d32;color:#fff;border-radius:8px;padding:12px 16px;font-size:14px;margin-top:14px;line-height:1.5}
+  .footer-note{text-align:center;font-size:12px;color:#999;margin-top:1.5rem}
+</style>
+</head>
+<body>
+
+<div class="form-wrap">
+  <div class="form-header">
+    <h1>EIMS Caribbean — Client Intake Form</h1>
+    <p>Please complete all sections below so we can stay on track for your deadline.</p>
+    <div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+  </div>
+
+  <!-- BUSINESS -->
+  <div class="section-card">
+    <div class="section-title">Business Details</div>
+    <div class="field">
+      <label>Business name</label>
+      <input type="text" id="biz-name" placeholder="e.g. EIMS Caribbean" />
+    </div>
+    <div class="field">
+      <label>Domain name</label>
+      <input type="url" id="domain" placeholder="e.g. www.eimscaribbean.com" />
+    </div>
+    <div class="field">
+      <label>Website hosting preference</label>
+      <div class="radio-group">
+        <label><input type="radio" name="hosting" value="monthly" /> Monthly — $38/month</label>
+        <label><input type="radio" name="hosting" value="annual" /> Annual — pay upfront (save more)</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEBSITE CONTENT -->
+  <div class="section-card">
+    <div class="section-title">Website Content</div>
+    <div class="field">
+      <label>Stats strip — 4 highlight areas</label>
+      <div class="hint">e.g. Years in business, Number of partners, Countries served — your choice</div>
+      <textarea id="stats" placeholder="List your 4 stats here..."></textarea>
+    </div>
+    <div class="field">
+      <label>Bio</label>
+      <div class="hint">Personal or company biography</div>
+      <textarea id="bio" placeholder="Write your bio here..." style="min-height:110px"></textarea>
+    </div>
+    <div class="field">
+      <label>Images</label>
+      <div class="hint">Upload agreed images and any others you'd like included</div>
+      <div class="upload-box">
+        <label class="upload-label" for="img-upload">Drop files here or <span>browse to upload</span></label>
+        <input type="file" id="img-upload" multiple accept="image/*" onchange="showFiles(this,'img-list')" />
+        <div id="img-list" style="margin-top:6px;font-size:12px;color:#4A90B8"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label>Case study</label>
+      <div class="hint">Start with one — we can build on it over time</div>
+      <textarea id="case-study" placeholder="Describe the case study..."></textarea>
+    </div>
+    <div class="field">
+      <label>Testimonials</label>
+      <textarea id="testimonials" placeholder="Paste client quotes or endorsements..."></textarea>
+    </div>
+    <div class="field">
+      <label>Valuable insights article</label>
+      <div class="hint">A topic you're passionate about. If short on time, share bullet points and we'll write it up</div>
+      <textarea id="insights" placeholder="Article content or key pointers..."></textarea>
+    </div>
+    <div class="field">
+      <label>Team member details</label>
+      <div class="hint">For each person: name, position, one-sentence bio (upload photos separately)</div>
+      <textarea id="team" placeholder="Name, Position, Bio — one per line..."></textarea>
+    </div>
+    <div class="field">
+      <label>Team photos</label>
+      <div class="upload-box">
+        <label class="upload-label" for="team-upload">Drop files here or <span>browse to upload</span></label>
+        <input type="file" id="team-upload" multiple accept="image/*" onchange="showFiles(this,'team-list')" />
+        <div id="team-list" style="margin-top:6px;font-size:12px;color:#4A90B8"></div>
+      </div>
+    </div>
+    <div class="field">
+      <label>FAQ — questions & answers</label>
+      <textarea id="faq" placeholder="Q: ...&#10;A: ..."></textarea>
+    </div>
+    <div class="field">
+      <label>Guides</label>
+      <div class="hint">Can be simple or a mandatory resource for your audience</div>
+      <textarea id="guides" placeholder="Describe or paste guide content..."></textarea>
+    </div>
+    <div class="field">
+      <label>Blog post / article</label>
+      <div class="hint">An article you've written or a commonly asked topic (e.g. Legacy papers)</div>
+      <textarea id="blog" placeholder="Paste article or topic ideas..."></textarea>
+    </div>
+    <div class="field">
+      <label>Success story</label>
+      <textarea id="success" placeholder="Describe a client win or key milestone..."></textarea>
+    </div>
+    <div class="field">
+      <label>Helpful tools</label>
+      <div class="hint">Guides and tutorials showcasing effective strategies for digitisation</div>
+      <textarea id="tools" placeholder="List tools, links, or descriptions..."></textarea>
+    </div>
+  </div>
+
+  <!-- SOCIAL MEDIA -->
+  <div class="section-card">
+    <div class="section-title">Social Media Access</div>
+    <div class="field">
+      <label>Which pages are you granting access to?</label>
+      <div class="check-group">
+        <label><input type="checkbox" id="linkedin-check" /> LinkedIn — I will add you as admin/editor</label>
+        <label><input type="checkbox" id="google-check" /> Google Business Page — I will add you as admin</label>
+      </div>
+    </div>
+    <div class="field">
+      <label>LinkedIn page URL</label>
+      <input type="url" id="linkedin-url" placeholder="https://linkedin.com/company/..." />
+    </div>
+    <div class="field">
+      <label>Google Business page name or URL</label>
+      <input type="text" id="google-biz" placeholder="EIMS Caribbean or link to listing" />
+    </div>
+  </div>
+
+  <!-- LEGAL -->
+  <div class="section-card">
+    <div class="section-title">Legal</div>
+    <div class="field">
+      <label>Please confirm the following documents are signed and will be sent to us</label>
+      <div class="hint">Send signed copies to your project contact via email</div>
+      <div class="check-group">
+        <label><input type="checkbox" id="contract-check" /> Contract — signed, will send via email</label>
+        <label><input type="checkbox" id="nda-check" /> NDA — signed, will send via email</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="section-card">
+    <div class="section-title">Anything else?</div>
+    <div class="field">
+      <label>Questions or additional notes</label>
+      <textarea id="notes" placeholder="Anything you'd like to flag or ask before we proceed..."></textarea>
+    </div>
+    <button class="submit-btn" onclick="handleSubmit()">Submit form</button>
+    <div class="toast" id="toast">
+      Thank you! Your form has been submitted successfully.<br/>
+      <strong>Next step:</strong> Please email your images and signed documents to your project contact if not uploaded above.
+    </div>
+  </div>
+
+  <p class="footer-note">EIMS Caribbean · Website & Digital Presence Project</p>
+</div>
+
+<script>
+  const allInputs = document.querySelectorAll('input:not([type=file]), textarea');
+  allInputs.forEach(el => el.addEventListener('input', updateProgress));
+  document.querySelectorAll('input[type=radio], input[type=checkbox]').forEach(el => el.addEventListener('change', updateProgress));
+
+  function updateProgress() {
+    const answered = [...allInputs].filter(i => {
+      if (i.type === 'checkbox' || i.type === 'radio') return i.checked;
+      return i.value.trim().length > 0;
+    }).length;
+    const pct = Math.min(100, Math.round((answered / allInputs.length) * 100));
+    document.getElementById('prog').style.width = pct + '%';
+  }
+
+  function showFiles(input, listId) {
+    const list = document.getElementById(listId);
+    const names = [...input.files].map(f => f.name).join(', ');
+    list.textContent = names ? 'Selected: ' + names : '';
+    updateProgress();
+  }
+
+  function handleSubmit() {
+    const required = [
+      document.getElementById('biz-name').value.trim(),
+      document.getElementById('domain').value.trim(),
+      document.querySelector('input[name=hosting]:checked'),
+      document.getElementById('stats').value.trim(),
+      document.getElementById('bio').value.trim(),
+    ];
+    if (required.some(v => !v)) {
+      alert('Please fill in all required fields before submitting.');
+      return;
+    }
+    document.getElementById('toast').style.display = 'block';
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
